@@ -1,144 +1,2389 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prueba GitHub Pages</title>
-
+    <title>Gabinete Numismático — Colección de Monedas y Billetes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-paper: #f4eee1;
+            --bg-folio: #fbf7ee;
+            --bg-inset: #ede4d2;
+            --bg-hover: #f0e8d7;
+            --ink-primary: #231d17;
+            --ink-secondary: #5d5144;
+            --ink-muted: #867969;
+            --border-light: #ddd1bd;
+            --border-strong: #bfa988;
+            --accent-brass: #8c652c;
+            --accent-brass-soft: rgba(140, 101, 44, 0.12);
+            --accent-oxblood: #7a2e2a;
+            --accent-oxblood-soft: rgba(122, 46, 42, 0.1);
+            --accent-forest: #2e4a3d;
+            --accent-forest-soft: rgba(46, 74, 61, 0.1);
+            --shadow-card: 0 2px 10px rgba(35, 29, 23, 0.06);
+            --shadow-modal: 0 14px 40px rgba(25, 19, 13, 0.24);
+            --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            --font-body: 'Lora', Georgia, Cambria, 'Times New Roman', serif;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+            --radius: 4px;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f0f2f5;
-            color: #333;
-            line-height: 1.7;
+            font-family: var(--font-body);
+            background-color: var(--bg-paper);
+            background-image:
+                radial-gradient(circle at 20% 0%, rgba(191, 169, 136, 0.14), transparent 55%),
+                radial-gradient(circle at 80% 100%, rgba(140, 101, 44, 0.08), transparent 50%);
+            color: var(--ink-primary);
+            line-height: 1.55;
+            min-height: 100vh;
+            padding: 24px 16px 48px;
         }
 
-        header {
-            background: #24292e;
-            color: white;
+        .page-frame {
+            max-width: 1180px;
+            margin: 0 auto;
+            background: var(--bg-folio);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 6px 28px rgba(35, 29, 23, 0.09);
+            padding: 28px 32px 36px;
+            position: relative;
+        }
+
+        .page-frame::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px solid var(--border-light);
+            pointer-events: none;
+        }
+
+        /* Header / Masthead */
+        .masthead {
             text-align: center;
-            padding: 40px 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-strong);
+            position: relative;
+            margin-bottom: 22px;
         }
 
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+        .masthead::after {
+            content: "";
+            display: block;
+            border-bottom: 1px solid var(--border-light);
+            margin-top: 20px;
+            position: relative;
+            bottom: -24px;
         }
 
-        main {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        .masthead-kicker {
+            font-size: 0.74rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent-brass);
+            font-weight: 600;
+            margin-bottom: 6px;
         }
 
-        h2 {
-            color: #2563eb;
-            margin: 25px 0 10px;
+        .masthead h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.85rem);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: var(--ink-primary);
+            line-height: 1.1;
         }
 
-        p {
-            margin-bottom: 15px;
-            text-align: justify;
+        .masthead-subtitle {
+            margin-top: 8px;
+            font-size: 0.96rem;
+            font-style: italic;
+            color: var(--ink-secondary);
         }
 
-        .success {
-            background: #dcfce7;
-            border-left: 5px solid #16a34a;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 5px;
-            color: #166534;
-            font-weight: bold;
+        .ornament-rule {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 14px auto 16px;
+            max-width: 280px;
+            color: var(--accent-brass);
+            font-size: 0.85rem;
         }
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
+        .ornament-rule::before,
+        .ornament-rule::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-strong);
         }
 
-        button {
-            background: #2563eb;
-            color: white;
+        /* Ledger Stats Strip */
+        .ledger-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(110px, 1fr));
+            gap: 12px;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            background: var(--bg-paper);
+            border: 1px solid var(--border-light);
+            padding: 8px 12px;
+            border-radius: var(--radius);
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-muted);
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            line-height: 1.2;
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            background: var(--bg-paper);
+            border: 1px solid var(--border-light);
+            padding: 16px 18px;
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .controls-top {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .search-group {
+            display: flex;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-folio);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .search-group:focus-within {
+            border-color: var(--accent-brass);
+            box-shadow: 0 0 0 2px var(--accent-brass-soft);
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
             border: none;
-            padding: 12px 25px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
+            background: transparent;
+            padding: 9px 12px;
+            font-family: var(--font-body);
+            font-size: 0.94rem;
+            color: var(--ink-primary);
+            outline: none;
         }
 
-        button:hover {
-            background: #1d4ed8;
+        .search-input::placeholder {
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        .search-field-select {
+            border: none;
+            border-left: 1px solid var(--border-light);
+            background: var(--bg-inset);
+            padding: 8px 10px;
+            font-family: var(--font-body);
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .controls-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .filter-fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 12px;
+            align-items: flex-end;
+        }
+
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .filter-item label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+
+        select.archival-select,
+        input.archival-input,
+        textarea.archival-textarea {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--ink-primary);
+            background: var(--bg-folio);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 7px 10px;
+            outline: none;
+        }
+
+        select.archival-select:focus,
+        input.archival-input:focus,
+        textarea.archival-textarea:focus {
+            border-color: var(--accent-brass);
+            box-shadow: 0 0 0 2px var(--accent-brass-soft);
+        }
+
+        .checkbox-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-folio);
+            border-radius: var(--radius);
+            font-size: 0.86rem;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .checkbox-pill:hover {
+            background: var(--bg-hover);
+        }
+
+        .checkbox-pill input {
+            accent-color: var(--accent-oxblood);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .view-toggle {
+            display: inline-flex;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-folio);
+        }
+
+        .view-toggle button {
+            border: none;
+            background: transparent;
+            padding: 7px 12px;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .view-toggle button + button {
+            border-left: 1px solid var(--border-light);
+        }
+
+        .view-toggle button.active {
+            background: var(--ink-primary);
+            color: var(--bg-folio);
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-strong);
+            background: var(--bg-folio);
+            color: var(--ink-primary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background-color 0.15s, border-color 0.15s, transform 0.08s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--bg-inset);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: var(--ink-primary);
+            color: var(--bg-folio);
+            border-color: var(--ink-primary);
+        }
+
+        .btn-primary:hover {
+            background: #382f26;
+            border-color: #382f26;
+        }
+
+        .btn-accent {
+            background: var(--accent-brass);
+            color: #fffdf8;
+            border-color: var(--accent-brass);
+        }
+
+        .btn-accent:hover {
+            background: #775423;
+            border-color: #775423;
+        }
+
+        .btn-danger {
+            color: var(--accent-oxblood);
+            border-color: rgba(122, 46, 42, 0.4);
+            background: var(--accent-oxblood-soft);
+        }
+
+        .btn-danger:hover {
+            background: var(--accent-oxblood);
+            color: #fff;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Type Tabs */
+        .type-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tabs-left {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            font-family: var(--font-display);
+            font-size: 1.08rem;
+            font-weight: 600;
+            padding: 6px 15px;
+            border: 1px solid transparent;
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab-btn:hover {
+            background: var(--bg-paper);
+            border-color: var(--border-light);
+        }
+
+        .tab-btn.active {
+            background: var(--bg-paper);
+            border-color: var(--border-strong);
+            color: var(--ink-primary);
+        }
+
+        .results-summary {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        /* Continent & Era Sections */
+        .continent-section {
+            margin-bottom: 30px;
+        }
+
+        .continent-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1.5px solid var(--border-strong);
+            padding-bottom: 6px;
+            margin-bottom: 16px;
+        }
+
+        .continent-title {
+            font-family: var(--font-display);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            letter-spacing: 0.02em;
+        }
+
+        .continent-meta {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+        }
+
+        .era-group {
+            margin-bottom: 22px;
+            padding-left: 10px;
+            border-left: 2px solid var(--border-light);
+        }
+
+        .era-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .era-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent-brass);
+            font-style: italic;
+        }
+
+        .era-count {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            background: var(--bg-paper);
+            border: 1px solid var(--border-light);
+            padding: 1px 8px;
+            border-radius: 12px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+            gap: 16px;
+        }
+
+        .piece-card {
+            background: var(--bg-folio);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+            overflow: hidden;
+        }
+
+        .piece-card:hover {
+            border-color: var(--border-strong);
+            box-shadow: 0 5px 18px rgba(35, 29, 23, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .card-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--bg-paper);
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.75rem;
+        }
+
+        .piece-id {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--ink-secondary);
+            letter-spacing: 0.03em;
+        }
+
+        .badge-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 7px;
+            border-radius: 3px;
+            font-size: 0.68rem;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+
+        .badge-moneda {
+            background: var(--accent-brass-soft);
+            color: var(--accent-brass);
+            border-color: rgba(140, 101, 44, 0.3);
+        }
+
+        .badge-billete {
+            background: var(--accent-forest-soft);
+            color: var(--accent-forest);
+            border-color: rgba(46, 74, 61, 0.3);
+        }
+
+        .badge-repetido {
+            background: var(--accent-oxblood-soft);
+            color: var(--accent-oxblood);
+            border-color: rgba(122, 46, 42, 0.35);
+        }
+
+        .card-body {
+            padding: 12px;
+            display: grid;
+            grid-template-columns: 92px 1fr;
+            gap: 12px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .thumb-mat {
+            width: 92px;
+            height: 92px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border-strong);
+            padding: 4px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .thumb-mat img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .thumb-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-muted);
+            opacity: 0.75;
+        }
+
+        .card-info {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            line-height: 1.18;
+            word-break: break-word;
+        }
+
+        .card-origin {
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+        }
+
+        .card-origin strong {
+            font-weight: 600;
+            color: var(--ink-primary);
+        }
+
+        .card-classification {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            letter-spacing: 0.03em;
+        }
+
+        .card-notes {
+            margin-top: 6px;
+            padding: 6px 8px;
+            background: var(--bg-paper);
+            border-left: 2px solid var(--border-strong);
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--ink-secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-notes.empty {
+            color: var(--ink-muted);
+            border-left-color: var(--border-light);
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            border-top: 1px solid var(--border-light);
+            background: rgba(244, 238, 225, 0.45);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 46px 20px;
+            background: var(--bg-paper);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius);
+            color: var(--ink-secondary);
+        }
+
+        .empty-state h3 {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            color: var(--ink-primary);
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            max-width: 480px;
+            margin: 0 auto 16px;
+            font-size: 0.92rem;
+        }
+
+        /* Footer */
+        .page-footer {
+            margin-top: 34px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 18, 12, 0.56);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 680px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: var(--bg-folio);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-modal);
+            border-radius: var(--radius);
+            padding: 24px 26px;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 18px;
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            line-height: 1.15;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius);
+            font-size: 1.2rem;
+            line-height: 1;
+            color: var(--ink-secondary);
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-inset);
+            color: var(--ink-primary);
+        }
+
+        /* Form Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--ink-secondary);
+            font-weight: 600;
+        }
+
+        .segmented-type {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-paper);
+        }
+
+        .segmented-type label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 10px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            text-transform: none;
+            letter-spacing: 0;
+            color: var(--ink-secondary);
+        }
+
+        .segmented-type input {
+            accent-color: var(--accent-brass);
+        }
+
+        .segmented-type label.selected {
+            background: var(--ink-primary);
+            color: var(--bg-folio);
+        }
+
+        .duplicate-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 12px;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+        }
+
+        .duplicate-count-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.86rem;
+            color: var(--ink-secondary);
+        }
+
+        .duplicate-count-wrap input {
+            width: 72px;
+        }
+
+        .image-upload-box {
+            display: grid;
+            grid-template-columns: 112px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 12px;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+        }
+
+        .image-preview-mat {
+            width: 112px;
+            height: 112px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border-strong);
+            padding: 5px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .image-preview-mat img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .image-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .image-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .hint-text {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+        }
+
+        .form-error {
+            color: var(--accent-oxblood);
+            background: var(--accent-oxblood-soft);
+            border: 1px solid rgba(122, 46, 42, 0.3);
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            font-size: 0.84rem;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .form-error.visible {
+            display: block;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Detail View */
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .detail-image-frame {
+            background: var(--bg-inset);
+            border: 1px solid var(--border-strong);
+            padding: 10px;
+            border-radius: var(--radius);
+            min-height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-image-frame img {
+            max-width: 100%;
+            max-height: 240px;
+            object-fit: contain;
+        }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        .detail-table th,
+        .detail-table td {
+            padding: 7px 6px;
+            border-bottom: 1px solid var(--border-light);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .detail-table th {
+            width: 135px;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+
+        .detail-notes-box {
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: var(--bg-paper);
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--accent-brass);
+            border-radius: var(--radius);
+        }
+
+        .detail-notes-box h4 {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+        }
+
+        .detail-notes-text {
+            white-space: pre-wrap;
+            font-size: 0.92rem;
+            color: var(--ink-primary);
+        }
+
+        .detail-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .status-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--ink-primary);
+            color: var(--bg-folio);
+            border: 1px solid var(--accent-brass);
+            padding: 10px 16px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-modal);
+            font-size: 0.88rem;
+            z-index: 1100;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .status-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 780px) {
+            .page-frame {
+                padding: 20px 16px 26px;
+            }
+            .ledger-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .controls-top {
+                grid-template-columns: 1fr;
+            }
+            .form-grid,
+            .detail-layout,
+            .image-upload-box {
+                grid-template-columns: 1fr;
+            }
+            .image-preview-mat {
+                margin: 0 auto;
+            }
         }
     </style>
 </head>
-
 <body>
+    <div class="page-frame">
+        <header class="masthead">
+            <div class="masthead-kicker">Archivo Particular · Inventario Numismático</div>
+            <h1>Gabinete de Monedas y Billetes</h1>
+            <p class="masthead-subtitle">Registro ordenado por continente de procedencia, época, ejemplares repetidos y notas de gabinete</p>
 
-    <header>
-        <h1>¡GitHub Pages funciona!</h1>
-        <p>Proyecto de prueba - Colección Numismática</p>
-    </header>
+            <div class="ornament-rule" aria-hidden="true">✦</div>
 
-    <main>
+            <div class="ledger-stats" aria-label="Resumen de la colección">
+                <div class="stat-box">
+                    <span class="stat-label">Piezas únicas</span>
+                    <span class="stat-value" id="statTotal">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Monedas</span>
+                    <span class="stat-value" id="statMonedas">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Billetes</span>
+                    <span class="stat-value" id="statBilletes">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Con repetidos</span>
+                    <span class="stat-value" id="statRepetidos">0</span>
+                </div>
+            </div>
+        </header>
 
-        <div class="success">
-            ✓ Si puedes leer este mensaje, tu página HTML se está mostrando correctamente.
+        <section class="controls-panel" aria-label="Búsqueda y filtros">
+            <div class="controls-top">
+                <div class="search-group">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Buscar por ID, fecha, país o nombre..."
+                        aria-label="Buscar en la colección"
+                    >
+                    <select id="searchField" class="search-field-select" aria-label="Campo de búsqueda">
+                        <option value="all">Todos los campos</option>
+                        <option value="id">Por ID</option>
+                        <option value="fecha">Por Fecha</option>
+                        <option value="pais">Por País</option>
+                        <option value="nombre">Por Nombre</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn" id="clearFiltersBtn" title="Restablecer búsqueda y filtros">
+                    Limpiar filtros
+                </button>
+
+                <button type="button" class="btn btn-primary" id="newPieceBtn">
+                    + Registrar pieza
+                </button>
+            </div>
+
+            <div class="controls-filters">
+                <div class="filter-fields">
+                    <div class="filter-item">
+                        <label for="filterContinent">Continente</label>
+                        <select id="filterContinent" class="archival-select">
+                            <option value="all">Todos los continentes</option>
+                            <option value="Europa">Europa</option>
+                            <option value="América">América</option>
+                            <option value="Asia">Asia</option>
+                            <option value="África">África</option>
+                            <option value="Oceanía">Oceanía</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="filterEra">Época</label>
+                        <select id="filterEra" class="archival-select">
+                            <option value="all">Todas las épocas</option>
+                            <option value="Antigüedad">Antigüedad</option>
+                            <option value="Edad Media">Edad Media</option>
+                            <option value="Edad Moderna">Edad Moderna</option>
+                            <option value="Siglo XIX">Siglo XIX</option>
+                            <option value="Siglo XX">Siglo XX</option>
+                            <option value="Siglo XXI">Siglo XXI</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="sortBy">Orden</label>
+                        <select id="sortBy" class="archival-select">
+                            <option value="classification">Continente y época</option>
+                            <option value="fechaAsc">Fecha (antigua a reciente)</option>
+                            <option value="fechaDesc">Fecha (reciente a antigua)</option>
+                            <option value="nombre">Nombre (A–Z)</option>
+                            <option value="pais">País (A–Z)</option>
+                            <option value="id">ID</option>
+                        </select>
+                    </div>
+
+                    <label class="checkbox-pill">
+                        <input type="checkbox" id="filterDuplicates">
+                        <span>Solo con repetidos</span>
+                    </label>
+                </div>
+
+                <div class="view-toggle" role="group" aria-label="Modo de visualización">
+                    <button type="button" id="viewGroupedBtn" class="active">Por continente y época</button>
+                    <button type="button" id="viewGridBtn">Catálogo corrido</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="type-tabs">
+            <div class="tabs-left" role="tablist" aria-label="Filtrar por tipo de pieza">
+                <button type="button" class="tab-btn active" data-type="all" role="tab" aria-selected="true">Toda la colección</button>
+                <button type="button" class="tab-btn" data-type="moneda" role="tab" aria-selected="false">Monedas</button>
+                <button type="button" class="tab-btn" data-type="billete" role="tab" aria-selected="false">Billetes</button>
+            </div>
+            <div class="results-summary" id="resultsSummary"></div>
         </div>
 
-        <h2>¿Qué es Lorem Ipsum?</h2>
+        <main id="catalogRoot" aria-live="polite"></main>
 
-        <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            Ut enim ad minim veniam, quis nostrud exercitation ullamco
-            laboris nisi ut aliquip ex ea commodo consequat.
-        </p>
+        <footer class="page-footer">
+            <span>Los cambios se conservan automáticamente en este navegador.</span>
+            <div class="footer-actions">
+                <button type="button" class="btn btn-sm" id="exportBtn">Exportar copia (.json)</button>
+                <button type="button" class="btn btn-sm" id="importBtn">Importar (.json)</button>
+                <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+                <button type="button" class="btn btn-sm" id="restoreSamplesBtn">Cargar ejemplos</button>
+            </div>
+        </footer>
+    </div>
 
-        <h2>Segundo apartado</h2>
+    <!-- Modal: Registrar / Editar Pieza -->
+    <div class="modal-backdrop" id="pieceModal" role="dialog" aria-modal="true" aria-labelledby="pieceModalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="pieceModalTitle">Registrar nueva pieza</h2>
+                <button type="button" class="modal-close" id="closePieceModal" aria-label="Cerrar">&times;</button>
+            </div>
 
-        <p>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse
-            cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-            cupidatat non proident, sunt in culpa qui officia deserunt
-            mollit anim id est laborum.
-        </p>
+            <form id="pieceForm" novalidate>
+                <input type="hidden" id="editingKey">
 
-        <h2>Tercer apartado</h2>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label>Tipo de pieza</label>
+                        <div class="segmented-type" id="typeSelector">
+                            <label class="selected">
+                                <input type="radio" name="tipo" value="moneda" checked>
+                                <span>Moneda</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="tipo" value="billete">
+                                <span>Billete</span>
+                            </label>
+                        </div>
+                    </div>
 
-        <p>
-            Curabitur pretium tincidunt lacus. Nulla gravida orci a odio.
-            Nullam varius, turpis et commodo pharetra, est eros bibendum elit,
-            nec luctus magna felis sollicitudin mauris.
-        </p>
+                    <div class="form-field">
+                        <label for="fieldId">ID de registro *</label>
+                        <input type="text" id="fieldId" class="archival-input" required placeholder="Ej.: NUM-001">
+                    </div>
 
-        <button onclick="mostrarMensaje()">
-            Probar JavaScript
-        </button>
+                    <div class="form-field full">
+                        <label for="fieldNombre">Nombre o denominación *</label>
+                        <input type="text" id="fieldNombre" class="archival-input" required placeholder="Ej.: 5 Pesetas de Alfonso XII / Billete de 20 Francos">
+                    </div>
 
-    </main>
+                    <div class="form-field">
+                        <label for="fieldPais">País o entidad emisora *</label>
+                        <input type="text" id="fieldPais" class="archival-input" required placeholder="Ej.: España">
+                    </div>
 
-    <footer>
-        © 2026 - Prueba de publicación en GitHub Pages
-    </footer>
+                    <div class="form-field">
+                        <label for="fieldFecha">Fecha / Año *</label>
+                        <input type="text" id="fieldFecha" class="archival-input" required placeholder="Ej.: 1885, c. 1840, 120 a.C.">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="fieldContinente">Continente de procedencia *</label>
+                        <select id="fieldContinente" class="archival-select" required>
+                            <option value="Europa">Europa</option>
+                            <option value="América">América</option>
+                            <option value="Asia">Asia</option>
+                            <option value="África">África</option>
+                            <option value="Oceanía">Oceanía</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="fieldEpoca">Época *</label>
+                        <select id="fieldEpoca" class="archival-select" required>
+                            <option value="Antigüedad">Antigüedad</option>
+                            <option value="Edad Media">Edad Media</option>
+                            <option value="Edad Moderna">Edad Moderna</option>
+                            <option value="Siglo XIX" selected>Siglo XIX</option>
+                            <option value="Siglo XX">Siglo XX</option>
+                            <option value="Siglo XXI">Siglo XXI</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field full">
+                        <label>Ejemplares repetidos</label>
+                        <div class="duplicate-row">
+                            <label class="checkbox-pill">
+                                <input type="checkbox" id="fieldRepetido">
+                                <span>Tengo algún ejemplar repetido</span>
+                            </label>
+                            <div class="duplicate-count-wrap" id="duplicateCountWrap">
+                                <label for="fieldCantidadRepetidos" style="text-transform:none; letter-spacing:0;">N.º de ejemplares extra:</label>
+                                <input type="number" id="fieldCantidadRepetidos" class="archival-input" min="1" max="999" value="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-field full">
+                        <label>Pequeña imagen de la moneda o billete</label>
+                        <div class="image-upload-box">
+                            <div class="image-preview-mat" id="imagePreviewMat"></div>
+                            <div class="image-inputs">
+                                <div class="image-buttons">
+                                    <label for="fieldImageFile" class="btn btn-sm" style="cursor:pointer;">
+                                        Subir imagen
+                                    </label>
+                                    <input type="file" id="fieldImageFile" accept="image/*" hidden>
+                                    <button type="button" class="btn btn-sm" id="clearImageBtn">Quitar imagen</button>
+                                </div>
+                                <input type="text" id="fieldImageUrl" class="archival-input" placeholder="O pegue una URL o ruta local (ej.: img/duro-1885.jpg)">
+                                <span class="hint-text">Las imágenes subidas se ajustan automáticamente a formato miniatura para ahorrar espacio.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="fieldNotas">Notas personales</label>
+                        <textarea id="fieldNotas" class="archival-textarea" rows="3" placeholder="Dónde la compré, de qué material está hecha, ceca de origen, estado de conservación..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-error" id="formError" role="alert"></div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn" id="cancelPieceBtn">Cancelar</button>
+                    <button type="submit" class="btn btn-accent">Guardar en el catálogo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Ficha Detallada -->
+    <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <div class="piece-id" id="detailIdBadge"></div>
+                    <h2 id="detailTitle">Ficha de pieza</h2>
+                </div>
+                <button type="button" class="modal-close" id="closeDetailModal" aria-label="Cerrar">&times;</button>
+            </div>
+
+            <div class="detail-layout">
+                <div class="detail-image-frame" id="detailImageFrame"></div>
+                <table class="detail-table">
+                    <tbody>
+                        <tr>
+                            <th>Tipo</th>
+                            <td id="detailTipo"></td>
+                        </tr>
+                        <tr>
+                            <th>País</th>
+                            <td id="detailPais"></td>
+                        </tr>
+                        <tr>
+                            <th>Fecha / Año</th>
+                            <td id="detailFecha"></td>
+                        </tr>
+                        <tr>
+                            <th>Continente</th>
+                            <td id="detailContinente"></td>
+                        </tr>
+                        <tr>
+                            <th>Época</th>
+                            <td id="detailEpoca"></td>
+                        </tr>
+                        <tr>
+                            <th>Repetidos</th>
+                            <td id="detailRepetido"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="detail-notes-box">
+                <h4>Notas personales (procedencia, material, ceca...)</h4>
+                <div class="detail-notes-text" id="detailNotas"></div>
+            </div>
+
+            <div class="detail-footer">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-danger btn-sm" id="detailDeleteBtn">Eliminar pieza</button>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" id="detailToggleDupBtn">Marcar repetido</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="detailEditBtn">Editar ficha</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
     <script>
-        function mostrarMensaje() {
-            alert("¡JavaScript también funciona correctamente!");
-        }
+        (function () {
+            "use strict";
 
-        console.log("Página cargada correctamente.");
+            const STORAGE_KEY = "gabinete_numismatico_v1";
+            const INIT_FLAG_KEY = "gabinete_numismatico_initialized_v1";
+
+            const CONTINENTS = ["Europa", "América", "Asia", "África", "Oceanía"];
+            const ERAS = ["Antigüedad", "Edad Media", "Edad Moderna", "Siglo XIX", "Siglo XX", "Siglo XXI"];
+
+            const SAMPLE_COLLECTION = [
+                {
+                    id: "NUM-001",
+                    tipo: "moneda",
+                    nombre: "5 Pesetas (Duro de Alfonso XII)",
+                    pais: "España",
+                    fecha: "1885",
+                    continente: "Europa",
+                    epoca: "Siglo XIX",
+                    repetido: true,
+                    cantidadRepetidos: 1,
+                    imagen: "",
+                    notas: "Adquirida en la Plaza Mayor de Madrid. Plata 900 milésimas (25 g). Ceca de Madrid (estrellas 18-85), ensayadores M.S.M."
+                },
+                {
+                    id: "NUM-002",
+                    tipo: "billete",
+                    nombre: "1 Dollar Silver Certificate (Black Eagle)",
+                    pais: "Estados Unidos",
+                    fecha: "1899",
+                    continente: "América",
+                    epoca: "Siglo XIX",
+                    repetido: false,
+                    cantidadRepetidos: 0,
+                    imagen: "",
+                    notas: "Comprado a coleccionista particular en 2024. Papel de fibra de lino y algodón. Grabado del águila calva sobre Lincoln y Grant."
+                },
+                {
+                    id: "NUM-003",
+                    tipo: "moneda",
+                    nombre: "1 Yen Dragón (Era Meiji)",
+                    pais: "Japón",
+                    fecha: "1896",
+                    continente: "Asia",
+                    epoca: "Siglo XIX",
+                    repetido: false,
+                    cantidadRepetidos: 0,
+                    imagen: "",
+                    notas: "Plata 900 (26,96 g). Ceca de Osaka. Año Meiji 29. Ligera pátina grisácea uniforme en el reverso."
+                },
+                {
+                    id: "NUM-004",
+                    tipo: "moneda",
+                    nombre: "Denario de Augusto (Cayo y Lucio)",
+                    pais: "Imperio Romano",
+                    fecha: "2 a.C.",
+                    continente: "Europa",
+                    epoca: "Antigüedad",
+                    repetido: false,
+                    cantidadRepetidos: 0,
+                    imagen: "",
+                    notas: "Subasta numismática en Barcelona. Plata de alta ley (~3,7 g). Ceca de Lugdunum (Lyon)."
+                },
+                {
+                    id: "NUM-005",
+                    tipo: "billete",
+                    nombre: "50 Pesetas (Banco de España)",
+                    pais: "España",
+                    fecha: "1928",
+                    continente: "Europa",
+                    epoca: "Siglo XX",
+                    repetido: true,
+                    cantidadRepetidos: 2,
+                    imagen: "",
+                    notas: "Heredado del archivo familiar. Papel calcográfico emitido en Madrid; retrato de Velázquez en el anverso."
+                }
+            ];
+
+            const state = {
+                items: [],
+                activeType: "all",
+                viewMode: "grouped",
+                searchText: "",
+                searchField: "all",
+                continent: "all",
+                era: "all",
+                onlyDuplicates: false,
+                sortBy: "classification",
+                currentImageData: "",
+                detailId: null,
+                pendingDeleteId: null
+            };
+
+            const el = {
+                catalogRoot: document.getElementById("catalogRoot"),
+                resultsSummary: document.getElementById("resultsSummary"),
+                statTotal: document.getElementById("statTotal"),
+                statMonedas: document.getElementById("statMonedas"),
+                statBilletes: document.getElementById("statBilletes"),
+                statRepetidos: document.getElementById("statRepetidos"),
+                searchInput: document.getElementById("searchInput"),
+                searchField: document.getElementById("searchField"),
+                filterContinent: document.getElementById("filterContinent"),
+                filterEra: document.getElementById("filterEra"),
+                filterDuplicates: document.getElementById("filterDuplicates"),
+                sortBy: document.getElementById("sortBy"),
+                clearFiltersBtn: document.getElementById("clearFiltersBtn"),
+                viewGroupedBtn: document.getElementById("viewGroupedBtn"),
+                viewGridBtn: document.getElementById("viewGridBtn"),
+                newPieceBtn: document.getElementById("newPieceBtn"),
+                typeTabs: document.querySelectorAll(".tab-btn"),
+                exportBtn: document.getElementById("exportBtn"),
+                importBtn: document.getElementById("importBtn"),
+                importFileInput: document.getElementById("importFileInput"),
+                restoreSamplesBtn: document.getElementById("restoreSamplesBtn"),
+
+                pieceModal: document.getElementById("pieceModal"),
+                pieceModalTitle: document.getElementById("pieceModalTitle"),
+                closePieceModal: document.getElementById("closePieceModal"),
+                cancelPieceBtn: document.getElementById("cancelPieceBtn"),
+                pieceForm: document.getElementById("pieceForm"),
+                editingKey: document.getElementById("editingKey"),
+                typeSelector: document.getElementById("typeSelector"),
+                fieldId: document.getElementById("fieldId"),
+                fieldNombre: document.getElementById("fieldNombre"),
+                fieldPais: document.getElementById("fieldPais"),
+                fieldFecha: document.getElementById("fieldFecha"),
+                fieldContinente: document.getElementById("fieldContinente"),
+                fieldEpoca: document.getElementById("fieldEpoca"),
+                fieldRepetido: document.getElementById("fieldRepetido"),
+                duplicateCountWrap: document.getElementById("duplicateCountWrap"),
+                fieldCantidadRepetidos: document.getElementById("fieldCantidadRepetidos"),
+                fieldImageFile: document.getElementById("fieldImageFile"),
+                fieldImageUrl: document.getElementById("fieldImageUrl"),
+                clearImageBtn: document.getElementById("clearImageBtn"),
+                imagePreviewMat: document.getElementById("imagePreviewMat"),
+                fieldNotas: document.getElementById("fieldNotas"),
+                formError: document.getElementById("formError"),
+
+                detailModal: document.getElementById("detailModal"),
+                closeDetailModal: document.getElementById("closeDetailModal"),
+                detailIdBadge: document.getElementById("detailIdBadge"),
+                detailTitle: document.getElementById("detailTitle"),
+                detailImageFrame: document.getElementById("detailImageFrame"),
+                detailTipo: document.getElementById("detailTipo"),
+                detailPais: document.getElementById("detailPais"),
+                detailFecha: document.getElementById("detailFecha"),
+                detailContinente: document.getElementById("detailContinente"),
+                detailEpoca: document.getElementById("detailEpoca"),
+                detailRepetido: document.getElementById("detailRepetido"),
+                detailNotas: document.getElementById("detailNotas"),
+                detailDeleteBtn: document.getElementById("detailDeleteBtn"),
+                detailToggleDupBtn: document.getElementById("detailToggleDupBtn"),
+                detailEditBtn: document.getElementById("detailEditBtn"),
+
+                statusToast: document.getElementById("statusToast")
+            };
+
+            let toastTimer = null;
+
+            function showToast(message) {
+                el.statusToast.textContent = message;
+                el.statusToast.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.statusToast.classList.remove("show");
+                }, 2800);
+            }
+
+            function escapeHtml(value) {
+                return String(value ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function sanitizeImageSrc(src) {
+                const trimmed = String(src || "").trim();
+                if (!trimmed) return "";
+                if (/^javascript:/i.test(trimmed) || /^vbscript:/i.test(trimmed)) return "";
+                if (/^data:image\//i.test(trimmed)) return trimmed;
+                if (/^https?:\/\//i.test(trimmed)) return trimmed;
+                if (/^[a-z0-9_./-]+$/i.test(trimmed)) return trimmed;
+                return "";
+            }
+
+            function getPlaceholderSvg(tipo, large) {
+                const size = large ? 96 : 56;
+                if (tipo === "billete") {
+                    return `
+                        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <rect x="6" y="16" width="52" height="32" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                            <rect x="10" y="20" width="44" height="24" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+                            <circle cx="32" cy="32" r="7" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M16 26v12M48 26v12" stroke="currentColor" stroke-width="1.2"/>
+                        </svg>
+                    `;
+                }
+                return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1.6"/>
+                        <circle cx="32" cy="32" r="17.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2"/>
+                        <path d="M27 25c1.5-2 3.5-3 5.5-3 3.2 0 5.5 2 5.5 4.8 0 2.6-2 4.1-4.8 4.8l-1.2.3v4.1m0 4v1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                `;
+            }
+
+            function renderImageHtml(item, large) {
+                const safeSrc = sanitizeImageSrc(item.imagen);
+                if (safeSrc) {
+                    return `<img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(item.nombre)}" loading="lazy">`;
+                }
+                return `<div class="thumb-placeholder">${getPlaceholderSvg(item.tipo, large)}</div>`;
+            }
+
+            function normalizeItem(raw) {
+                const repetido = Boolean(raw.repetido);
+                const count = repetido ? Math.max(1, parseInt(raw.cantidadRepetidos, 10) || 1) : 0;
+                return {
+                    id: String(raw.id || "").trim(),
+                    tipo: raw.tipo === "billete" ? "billete" : "moneda",
+                    nombre: String(raw.nombre || "").trim(),
+                    pais: String(raw.pais || "").trim(),
+                    fecha: String(raw.fecha || "").trim(),
+                    continente: CONTINENTS.includes(raw.continente) ? raw.continente : "Europa",
+                    epoca: ERAS.includes(raw.epoca) ? raw.epoca : "Siglo XIX",
+                    repetido,
+                    cantidadRepetidos: count,
+                    imagen: sanitizeImageSrc(raw.imagen),
+                    notas: String(raw.notas || "").trim()
+                };
+            }
+
+            function loadCollection() {
+                try {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    const initialized = localStorage.getItem(INIT_FLAG_KEY);
+                    if (stored !== null) {
+                        const parsed = JSON.parse(stored);
+                        if (Array.isArray(parsed)) {
+                            state.items = parsed.map(normalizeItem).filter(item => item.id && item.nombre);
+                            return;
+                        }
+                    }
+                    if (!initialized) {
+                        state.items = SAMPLE_COLLECTION.map(normalizeItem);
+                        saveCollection();
+                        localStorage.setItem(INIT_FLAG_KEY, "1");
+                    } else {
+                        state.items = [];
+                    }
+                } catch (err) {
+                    console.error("Error leyendo la colección:", err);
+                    state.items = SAMPLE_COLLECTION.map(normalizeItem);
+                }
+            }
+
+            function saveCollection() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+                    localStorage.setItem(INIT_FLAG_KEY, "1");
+                    return true;
+                } catch (err) {
+                    console.error("Error guardando la colección:", err);
+                    showToast("No se pudo guardar: el almacenamiento del navegador está lleno. Pruebe con imágenes más ligeras o exporte una copia.");
+                    return false;
+                }
+            }
+
+            function parseYearForSort(fechaStr) {
+                const text = String(fechaStr || "").trim();
+                if (!text) return 999999;
+                const match = text.match(/\d{1,4}/);
+                if (!match) return 999999;
+                let year = parseInt(match[0], 10);
+                if (/a\.?\s*c\.?|bc\b/i.test(text)) {
+                    year = -year;
+                }
+                return year;
+            }
+
+            function compareItems(a, b, mode) {
+                switch (mode) {
+                    case "fechaAsc":
+                        return parseYearForSort(a.fecha) - parseYearForSort(b.fecha) || a.nombre.localeCompare(b.nombre, "es");
+                    case "fechaDesc":
+                        return parseYearForSort(b.fecha) - parseYearForSort(a.fecha) || a.nombre.localeCompare(b.nombre, "es");
+                    case "nombre":
+                        return a.nombre.localeCompare(b.nombre, "es");
+                    case "pais":
+                        return a.pais.localeCompare(b.pais, "es") || parseYearForSort(a.fecha) - parseYearForSort(b.fecha);
+                    case "id":
+                        return a.id.localeCompare(b.id, "es", { numeric: true });
+                    case "classification":
+                    default: {
+                        const cDiff = CONTINENTS.indexOf(a.continente) - CONTINENTS.indexOf(b.continente);
+                        if (cDiff !== 0) return cDiff;
+                        const eDiff = ERAS.indexOf(a.epoca) - ERAS.indexOf(b.epoca);
+                        if (eDiff !== 0) return eDiff;
+                        return parseYearForSort(a.fecha) - parseYearForSort(b.fecha) || a.nombre.localeCompare(b.nombre, "es");
+                    }
+                }
+            }
+
+            function getFilteredItems() {
+                const query = state.searchText.trim().toLowerCase();
+                return state.items
+                    .filter(item => {
+                        if (state.activeType !== "all" && item.tipo !== state.activeType) return false;
+                        if (state.continent !== "all" && item.continente !== state.continent) return false;
+                        if (state.era !== "all" && item.epoca !== state.era) return false;
+                        if (state.onlyDuplicates && !item.repetido) return false;
+
+                        if (query) {
+                            const idMatch = item.id.toLowerCase().includes(query);
+                            const fechaMatch = item.fecha.toLowerCase().includes(query);
+                            const paisMatch = item.pais.toLowerCase().includes(query);
+                            const nombreMatch = item.nombre.toLowerCase().includes(query);
+
+                            if (state.searchField === "id" && !idMatch) return false;
+                            if (state.searchField === "fecha" && !fechaMatch) return false;
+                            if (state.searchField === "pais" && !paisMatch) return false;
+                            if (state.searchField === "nombre" && !nombreMatch) return false;
+                            if (state.searchField === "all" && !(idMatch || fechaMatch || paisMatch || nombreMatch)) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    })
+                    .sort((a, b) => compareItems(a, b, state.sortBy));
+            }
+
+            function updateStats() {
+                const total = state.items.length;
+                const monedas = state.items.filter(i => i.tipo === "moneda").length;
+                const billetes = state.items.filter(i => i.tipo === "billete").length;
+                const repetidos = state.items.filter(i => i.repetido).length;
+
+                el.statTotal.textContent = total;
+                el.statMonedas.textContent = monedas;
+                el.statBilletes.textContent = billetes;
+                el.statRepetidos.textContent = repetidos;
+            }
+
+            function createCardHtml(item) {
+                const typeBadge = item.tipo === "billete"
+                    ? `<span class="badge badge-billete">Billete</span>`
+                    : `<span class="badge badge-moneda">Moneda</span>`;
+
+                const dupBadge = item.repetido
+                    ? `<span class="badge badge-repetido" title="Ejemplares repetidos registrados">Repetido${item.cantidadRepetidos > 1 ? " ×" + item.cantidadRepetidos : ""}</span>`
+                    : "";
+
+                const notesBlock = item.notas
+                    ? `<div class="card-notes" title="${escapeHtml(item.notas)}">${escapeHtml(item.notas)}</div>`
+                    : `<div class="card-notes empty">Sin notas personales registradas</div>`;
+
+                const safeId = escapeHtml(item.id);
+
+                return `
+                    <article class="piece-card" data-id="${safeId}">
+                        <div class="card-topbar">
+                            <span class="piece-id">${safeId}</span>
+                            <div class="badge-group">
+                                ${typeBadge}
+                                ${dupBadge}
+                            </div>
+                        </div>
+                        <div class="card-body" data-action="detail" data-id="${safeId}">
+                            <div class="thumb-mat">
+                                ${renderImageHtml(item, false)}
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">${escapeHtml(item.nombre)}</h3>
+                                <div class="card-origin"><strong>${escapeHtml(item.pais)}</strong> · ${escapeHtml(item.fecha)}</div>
+                                <div class="card-classification">${escapeHtml(item.continente)} · ${escapeHtml(item.epoca)}</div>
+                                ${notesBlock}
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button type="button" class="btn btn-sm" data-action="detail" data-id="${safeId}">Ver ficha</button>
+                            <div class="card-actions">
+                                <button type="button" class="btn btn-sm" data-action="toggle-dup" data-id="${safeId}" title="Cambiar estado de ejemplar repetido">
+                                    ${item.repetido ? "Quitar rep." : "+ Repetido"}
+                                </button>
+                                <button type="button" class="btn btn-sm" data-action="edit" data-id="${safeId}">Editar</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }
+
+            function renderCatalog() {
+                updateStats();
+                const filtered = getFilteredItems();
+
+                el.resultsSummary.textContent = filtered.length === state.items.length
+                    ? `Mostrando ${filtered.length} ${filtered.length === 1 ? "pieza" : "piezas"}`
+                    : `Mostrando ${filtered.length} de ${state.items.length} piezas`;
+
+                if (state.items.length === 0) {
+                    el.catalogRoot.innerHTML = `
+                        <div class="empty-state">
+                            <h3>El gabinete está vacío</h3>
+                            <p>Comienza registrando tu primera moneda o billete con su ID, procedencia, imagen y notas personales.</p>
+                            <button type="button" class="btn btn-primary" id="emptyNewBtn">+ Registrar primera pieza</button>
+                        </div>
+                    `;
+                    const emptyBtn = document.getElementById("emptyNewBtn");
+                    if (emptyBtn) emptyBtn.addEventListener("click", () => openPieceModal(null));
+                    return;
+                }
+
+                if (filtered.length === 0) {
+                    el.catalogRoot.innerHTML = `
+                        <div class="empty-state">
+                            <h3>Sin coincidencias</h3>
+                            <p>Ninguna pieza coincide con los criterios de búsqueda o filtros actuales.</p>
+                            <button type="button" class="btn" id="emptyResetBtn">Restablecer filtros</button>
+                        </div>
+                    `;
+                    const resetBtn = document.getElementById("emptyResetBtn");
+                    if (resetBtn) resetBtn.addEventListener("click", clearAllFilters);
+                    return;
+                }
+
+                if (state.viewMode === "grid") {
+                    el.catalogRoot.innerHTML = `<div class="cards-grid">${filtered.map(createCardHtml).join("")}</div>`;
+                    return;
+                }
+
+                // Grouped view: divided by Continent and Era
+                const htmlParts = [];
+                for (const continent of CONTINENTS) {
+                    const inContinent = filtered.filter(item => item.continente === continent);
+                    if (inContinent.length === 0) continue;
+
+                    const coinCount = inContinent.filter(i => i.tipo === "moneda").length;
+                    const noteCount = inContinent.filter(i => i.tipo === "billete").length;
+                    const countsLabel = [
+                        coinCount ? `${coinCount} ${coinCount === 1 ? "moneda" : "monedas"}` : "",
+                        noteCount ? `${noteCount} ${noteCount === 1 ? "billete" : "billetes"}` : ""
+                    ].filter(Boolean).join(" · ");
+
+                    const eraSections = [];
+                    for (const era of ERAS) {
+                        const inEra = inContinent.filter(item => item.epoca === era);
+                        if (inEra.length === 0) continue;
+
+                        eraSections.push(`
+                            <section class="era-group">
+                                <div class="era-header">
+                                    <h3 class="era-title">${escapeHtml(era)}</h3>
+                                    <span class="era-count">${inEra.length}</span>
+                                </div>
+                                <div class="cards-grid">
+                                    ${inEra.map(createCardHtml).join("")}
+                                </div>
+                            </section>
+                        `);
+                    }
+
+                    htmlParts.push(`
+                        <section class="continent-section">
+                            <div class="continent-header">
+                                <h2 class="continent-title">${escapeHtml(continent)}</h2>
+                                <span class="continent-meta">${countsLabel}</span>
+                            </div>
+                            ${eraSections.join("")}
+                        </section>
+                    `);
+                }
+
+                el.catalogRoot.innerHTML = htmlParts.join("");
+            }
+
+            function clearAllFilters() {
+                state.searchText = "";
+                state.searchField = "all";
+                state.continent = "all";
+                state.era = "all";
+                state.onlyDuplicates = false;
+                state.activeType = "all";
+
+                el.searchInput.value = "";
+                el.searchField.value = "all";
+                el.filterContinent.value = "all";
+                el.filterEra.value = "all";
+                el.filterDuplicates.checked = false;
+                el.typeTabs.forEach(btn => {
+                    const isAll = btn.dataset.type === "all";
+                    btn.classList.toggle("active", isAll);
+                    btn.setAttribute("aria-selected", String(isAll));
+                });
+
+                renderCatalog();
+            }
+
+            function suggestNextId() {
+                let maxNum = 0;
+                for (const item of state.items) {
+                    const match = item.id.match(/(\d+)$/);
+                    if (match) {
+                        const num = parseInt(match[1], 10);
+                        if (num > maxNum) maxNum = num;
+                    }
+                }
+                return "NUM-" + String(maxNum + 1).padStart(3, "0");
+            }
+
+            function syncTypeSelectorUi(tipo) {
+                const labels = el.typeSelector.querySelectorAll("label");
+                labels.forEach(label => {
+                    const input = label.querySelector("input");
+                    const isSelected = input.value === tipo;
+                    input.checked = isSelected;
+                    label.classList.toggle("selected", isSelected);
+                });
+            }
+
+            function syncDuplicateUi() {
+                const checked = el.fieldRepetido.checked;
+                el.duplicateCountWrap.style.opacity = checked ? "1" : "0.45";
+                el.fieldCantidadRepetidos.disabled = !checked;
+                if (checked && (!el.fieldCantidadRepetidos.value || parseInt(el.fieldCantidadRepetidos.value, 10) < 1)) {
+                    el.fieldCantidadRepetidos.value = "1";
+                }
+            }
+
+            function updateImagePreview() {
+                const tipoInput = el.pieceForm.querySelector('input[name="tipo"]:checked');
+                const tipo = tipoInput ? tipoInput.value : "moneda";
+                const src = state.currentImageData || el.fieldImageUrl.value.trim();
+                const safeSrc = sanitizeImageSrc(src);
+                if (safeSrc) {
+                    el.imagePreviewMat.innerHTML = `<img src="${escapeHtml(safeSrc)}" alt="Vista previa">`;
+                } else {
+                    el.imagePreviewMat.innerHTML = `<div class="thumb-placeholder">${getPlaceholderSvg(tipo, false)}</div>`;
+                }
+            }
+
+            function openPieceModal(itemToEdit) {
+                el.formError.classList.remove("visible");
+                el.formError.textContent = "";
+                el.fieldImageFile.value = "";
+
+                if (itemToEdit) {
+                    el.pieceModalTitle.textContent = `Editar pieza · ${itemToEdit.id}`;
+                    el.editingKey.value = itemToEdit.id;
+                    syncTypeSelectorUi(itemToEdit.tipo);
+                    el.fieldId.value = itemToEdit.id;
+                    el.fieldNombre.value = itemToEdit.nombre;
+                    el.fieldPais.value = itemToEdit.pais;
+                    el.fieldFecha.value = itemToEdit.fecha;
+                    el.fieldContinente.value = itemToEdit.continente;
+                    el.fieldEpoca.value = itemToEdit.epoca;
+                    el.fieldRepetido.checked = itemToEdit.repetido;
+                    el.fieldCantidadRepetidos.value = itemToEdit.repetido ? String(itemToEdit.cantidadRepetidos || 1) : "1";
+                    el.fieldNotas.value = itemToEdit.notas;
+
+                    if (itemToEdit.imagen && itemToEdit.imagen.startsWith("data:image/")) {
+                        state.currentImageData = itemToEdit.imagen;
+                        el.fieldImageUrl.value = "";
+                    } else {
+                        state.currentImageData = "";
+                        el.fieldImageUrl.value = itemToEdit.imagen || "";
+                    }
+                } else {
+                    el.pieceModalTitle.textContent = "Registrar nueva pieza";
+                    el.editingKey.value = "";
+                    syncTypeSelectorUi("moneda");
+                    el.fieldId.value = suggestNextId();
+                    el.fieldNombre.value = "";
+                    el.fieldPais.value = "";
+                    el.fieldFecha.value = "";
+                    el.fieldContinente.value = state.continent !== "all" ? state.continent : "Europa";
+                    el.fieldEpoca.value = state.era !== "all" ? state.era : "Siglo XIX";
+                    el.fieldRepetido.checked = false;
+                    el.fieldCantidadRepetidos.value = "1";
+                    el.fieldNotas.value = "";
+                    state.currentImageData = "";
+                    el.fieldImageUrl.value = "";
+                }
+
+                syncDuplicateUi();
+                updateImagePreview();
+                el.pieceModal.classList.add("open");
+                el.fieldNombre.focus();
+            }
+
+            function closePieceModal() {
+                el.pieceModal.classList.remove("open");
+            }
+
+            function resizeImageFile(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onerror = () => reject(new Error("No se pudo leer el archivo de imagen."));
+                    reader.onload = () => {
+                        const img = new Image();
+                        img.onerror = () => reject(new Error("El archivo no es una imagen válida."));
+                        img.onload = () => {
+                            const maxDim = 480;
+                            let width = img.width;
+                            let height = img.height;
+                            if (width > maxDim || height > maxDim) {
+                                if (width >= height) {
+                                    height = Math.round((height * maxDim) / width);
+                                    width = maxDim;
+                                } else {
+                                    width = Math.round((width * maxDim) / height);
+                                    height = maxDim;
+                                }
+                            }
+                            const canvas = document.createElement("canvas");
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext("2d");
+                            ctx.fillStyle = "#fbf7ee";
+                            ctx.fillRect(0, 0, width, height);
+                            ctx.drawImage(img, 0, 0, width, height);
+                            resolve(canvas.toDataURL("image/jpeg", 0.8));
+                        };
+                        img.src = reader.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function handlePieceSubmit(event) {
+                event.preventDefault();
+                el.formError.classList.remove("visible");
+
+                const editingKey = el.editingKey.value;
+                const tipo = el.pieceForm.querySelector('input[name="tipo"]:checked').value;
+                const id = el.fieldId.value.trim();
+                const nombre = el.fieldNombre.value.trim();
+                const pais = el.fieldPais.value.trim();
+                const fecha = el.fieldFecha.value.trim();
+                const continente = el.fieldContinente.value;
+                const epoca = el.fieldEpoca.value;
+                const repetido = el.fieldRepetido.checked;
+                const cantidadRepetidos = repetido ? Math.max(1, parseInt(el.fieldCantidadRepetidos.value, 10) || 1) : 0;
+                const imagenRaw = state.currentImageData || el.fieldImageUrl.value.trim();
+                const imagen = sanitizeImageSrc(imagenRaw);
+                const notas = el.fieldNotas.value.trim();
+
+                if (!id || !nombre || !pais || !fecha) {
+                    el.formError.textContent = "Por favor, completa los campos obligatorios: ID, nombre, país y fecha.";
+                    el.formError.classList.add("visible");
+                    return;
+                }
+
+                if (imagenRaw && !imagen) {
+                    el.formError.textContent = "La ruta o URL de la imagen no es válida.";
+                    el.formError.classList.add("visible");
+                    return;
+                }
+
+                const duplicateId = state.items.some(item => item.id.toLowerCase() === id.toLowerCase() && item.id !== editingKey);
+                if (duplicateId) {
+                    el.formError.textContent = `Ya existe otra pieza registrada con el ID "${id}". Usa un identificador distinto.`;
+                    el.formError.classList.add("visible");
+                    return;
+                }
+
+                const newRecord = normalizeItem({
+                    id,
+                    tipo,
+                    nombre,
+                    pais,
+                    fecha,
+                    continente,
+                    epoca,
+                    repetido,
+                    cantidadRepetidos,
+                    imagen,
+                    notas
+                });
+
+                const previousItems = state.items.slice();
+                if (editingKey) {
+                    const idx = state.items.findIndex(i => i.id === editingKey);
+                    if (idx !== -1) {
+                        state.items[idx] = newRecord;
+                    } else {
+                        state.items.unshift(newRecord);
+                    }
+                } else {
+                    state.items.unshift(newRecord);
+                }
+
+                if (!saveCollection()) {
+                    state.items = previousItems;
+                    return;
+                }
+
+                closePieceModal();
+                renderCatalog();
+                showToast(editingKey ? `Pieza ${newRecord.id} actualizada.` : `Pieza ${newRecord.id} añadida al catálogo.`);
+            }
+
+            function openDetailModal(id) {
+                const item = state.items.find(i => i.id === id);
+                if (!item) return;
+
+                state.detailId = item.id;
+                state.pendingDeleteId = null;
+
+                el.detailIdBadge.textContent = item.id;
+                el.detailTitle.textContent = item.nombre;
+                el.detailImageFrame.innerHTML = renderImageHtml(item, true);
+                el.detailTipo.textContent = item.tipo === "billete" ? "Billete" : "Moneda";
+                el.detailPais.textContent = item.pais;
+                el.detailFecha.textContent = item.fecha;
+                el.detailContinente.textContent = item.continente;
+                el.detailEpoca.textContent = item.epoca;
+                el.detailRepetido.textContent = item.repetido
+                    ? `Sí (${item.cantidadRepetidos} ${item.cantidadRepetidos === 1 ? "ejemplar extra" : "ejemplares extra"})`
+                    : "No (ejemplar único en la colección)";
+                el.detailNotas.textContent = item.notas || "No hay notas personales añadidas para esta pieza.";
+
+                el.detailToggleDupBtn.textContent = item.repetido ? "Quitar marca de repetido" : "Marcar como repetido";
+                el.detailDeleteBtn.textContent = "Eliminar pieza";
+
+                el.detailModal.classList.add("open");
+            }
+
+            function closeDetailModal() {
+                el.detailModal.classList.remove("open");
+                state.detailId = null;
+                state.pendingDeleteId = null;
+            }
+
+            function toggleDuplicate(id) {
+                const item = state.items.find(i => i.id === id);
+                if (!item) return;
+                item.repetido = !item.repetido;
+                item.cantidadRepetidos = item.repetido ? Math.max(1, item.cantidadRepetidos || 1) : 0;
+                saveCollection();
+                renderCatalog();
+                if (state.detailId === id && el.detailModal.classList.contains("open")) {
+                    openDetailModal(id);
+                }
+                showToast(item.repetido ? `${item.id} marcado con ejemplar repetido.` : `${item.id} sin ejemplares repetidos.`);
+            }
+
+            function exportCatalog() {
+                const payload = {
+                    catalogo: "Gabinete Numismático",
+                    exportadoEn: new Date().toISOString(),
+                    piezas: state.items
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                const dateStamp = new Date().toISOString().slice(0, 10);
+                link.href = url;
+                link.download = `coleccion-numismatica-${dateStamp}.json`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+                showToast("Copia de seguridad exportada en JSON.");
+            }
+
+            function importCatalogFile(file) {
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(String(reader.result || ""));
+                        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.piezas) ? parsed.piezas : null);
+                        if (!list) {
+                            showToast("El archivo JSON no tiene el formato esperado.");
+                            return;
+                        }
+                        const normalized = list.map(normalizeItem).filter(i => i.id && i.nombre);
+                        const existingIds = new Set(state.items.map(i => i.id.toLowerCase()));
+                        let added = 0;
+                        let updated = 0;
+                        for (const incoming of normalized) {
+                            if (existingIds.has(incoming.id.toLowerCase())) {
+                                const idx = state.items.findIndex(i => i.id.toLowerCase() === incoming.id.toLowerCase());
+                                state.items[idx] = incoming;
+                                updated++;
+                            } else {
+                                state.items.push(incoming);
+                                existingIds.add(incoming.id.toLowerCase());
+                                added++;
+                            }
+                        }
+                        if (saveCollection()) {
+                            renderCatalog();
+                            showToast(`Importación completada: ${added} nuevas, ${updated} actualizadas.`);
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        showToast("No se pudo leer el archivo JSON seleccionado.");
+                    }
+                };
+                reader.readAsText(file, "UTF-8");
+            }
+
+            function bindEvents() {
+                el.searchInput.addEventListener("input", () => {
+                    state.searchText = el.searchInput.value;
+                    renderCatalog();
+                });
+
+                el.searchField.addEventListener("change", () => {
+                    state.searchField = el.searchField.value;
+                    renderCatalog();
+                });
+
+                el.filterContinent.addEventListener("change", () => {
+                    state.continent = el.filterContinent.value;
+                    renderCatalog();
+                });
+
+                el.filterEra.addEventListener("change", () => {
+                    state.era = el.filterEra.value;
+                    renderCatalog();
+                });
+
+                el.filterDuplicates.addEventListener("change", () => {
+                    state.onlyDuplicates = el.filterDuplicates.checked;
+                    renderCatalog();
+                });
+
+                el.sortBy.addEventListener("change", () => {
+                    state.sortBy = el.sortBy.value;
+                    renderCatalog();
+                });
+
+                el.clearFiltersBtn.addEventListener("click", clearAllFilters);
+
+                el.viewGroupedBtn.addEventListener("click", () => {
+                    state.viewMode = "grouped";
+                    el.viewGroupedBtn.classList.add("active");
+                    el.viewGridBtn.classList.remove("active");
+                    renderCatalog();
+                });
+
+                el.viewGridBtn.addEventListener("click", () => {
+                    state.viewMode = "grid";
+                    el.viewGridBtn.classList.add("active");
+                    el.viewGroupedBtn.classList.remove("active");
+                    renderCatalog();
+                });
+
+                el.typeTabs.forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        state.activeType = btn.dataset.type;
+                        el.typeTabs.forEach(tab => {
+                            const active = tab === btn;
+                            tab.classList.toggle("active", active);
+                            tab.setAttribute("aria-selected", String(active));
+                        });
+                        renderCatalog();
+                    });
+                });
+
+                el.catalogRoot.addEventListener("click", event => {
+                    const target = event.target.closest("[data-action]");
+                    if (!target) return;
+                    const action = target.dataset.action;
+                    const id = target.dataset.id;
+                    if (!id) return;
+
+                    if (action === "detail") {
+                        openDetailModal(id);
+                    } else if (action === "edit") {
+                        const item = state.items.find(i => i.id === id);
+                        if (item) openPieceModal(item);
+                    } else if (action === "toggle-dup") {
+                        toggleDuplicate(id);
+                    }
+                });
+
+                el.newPieceBtn.addEventListener("click", () => openPieceModal(null));
+                el.closePieceModal.addEventListener("click", closePieceModal);
+                el.cancelPieceBtn.addEventListener("click", closePieceModal);
+                el.pieceForm.addEventListener("submit", handlePieceSubmit);
+
+                el.typeSelector.addEventListener("change", event => {
+                    if (event.target.name === "tipo") {
+                        syncTypeSelectorUi(event.target.value);
+                        updateImagePreview();
+                    }
+                });
+
+                el.fieldRepetido.addEventListener("change", syncDuplicateUi);
+
+                el.fieldImageFile.addEventListener("change", async () => {
+                    const file = el.fieldImageFile.files && el.fieldImageFile.files[0];
+                    if (!file) return;
+                    try {
+                        state.currentImageData = await resizeImageFile(file);
+                        el.fieldImageUrl.value = "";
+                        updateImagePreview();
+                    } catch (err) {
+                        showToast(err.message || "Error al procesar la imagen.");
+                    }
+                });
+
+                el.fieldImageUrl.addEventListener("input", () => {
+                    if (el.fieldImageUrl.value.trim()) {
+                        state.currentImageData = "";
+                    }
+                    updateImagePreview();
+                });
+
+                el.clearImageBtn.addEventListener("click", () => {
+                    state.currentImageData = "";
+                    el.fieldImageUrl.value = "";
+                    el.fieldImageFile.value = "";
+                    updateImagePreview();
+                });
+
+                el.closeDetailModal.addEventListener("click", closeDetailModal);
+
+                el.detailEditBtn.addEventListener("click", () => {
+                    const item = state.items.find(i => i.id === state.detailId);
+                    closeDetailModal();
+                    if (item) openPieceModal(item);
+                });
+
+                el.detailToggleDupBtn.addEventListener("click", () => {
+                    if (state.detailId) toggleDuplicate(state.detailId);
+                });
+
+                el.detailDeleteBtn.addEventListener("click", () => {
+                    if (!state.detailId) return;
+                    if (state.pendingDeleteId !== state.detailId) {
+                        state.pendingDeleteId = state.detailId;
+                        el.detailDeleteBtn.textContent = "Confirmar eliminación";
+                        return;
+                    }
+                    const deletedId = state.detailId;
+                    state.items = state.items.filter(i => i.id !== deletedId);
+                    saveCollection();
+                    closeDetailModal();
+                    renderCatalog();
+                    showToast(`Pieza ${deletedId} eliminada del catálogo.`);
+                });
+
+                el.pieceModal.addEventListener("click", event => {
+                    if (event.target === el.pieceModal) closePieceModal();
+                });
+
+                el.detailModal.addEventListener("click", event => {
+                    if (event.target === el.detailModal) closeDetailModal();
+                });
+
+                document.addEventListener("keydown", event => {
+                    if (event.key === "Escape") {
+                        if (el.pieceModal.classList.contains("open")) closePieceModal();
+                        if (el.detailModal.classList.contains("open")) closeDetailModal();
+                    }
+                });
+
+                el.exportBtn.addEventListener("click", exportCatalog);
+
+                el.importBtn.addEventListener("click", () => {
+                    el.importFileInput.value = "";
+                    el.importFileInput.click();
+                });
+
+                el.importFileInput.addEventListener("change", () => {
+                    const file = el.importFileInput.files && el.importFileInput.files[0];
+                    if (file) importCatalogFile(file);
+                });
+
+                el.restoreSamplesBtn.addEventListener("click", () => {
+                    const existingIds = new Set(state.items.map(i => i.id.toLowerCase()));
+                    let added = 0;
+                    for (const sample of SAMPLE_COLLECTION) {
+                        if (!existingIds.has(sample.id.toLowerCase())) {
+                            state.items.push(normalizeItem(sample));
+                            added++;
+                        }
+                    }
+                    if (added > 0) {
+                        saveCollection();
+                        renderCatalog();
+                        showToast(`Se cargaron ${added} piezas de ejemplo.`);
+                    } else {
+                        showToast("Las piezas de ejemplo ya están en el catálogo.");
+                    }
+                });
+            }
+
+            loadCollection();
+            bindEvents();
+            renderCatalog();
+        })();
     </script>
-
 </body>
 </html>
